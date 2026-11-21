@@ -17,6 +17,14 @@ let users =
     ? JSON.parse(savedUsers)
     : [];
 
+const savedOriginalUsers =
+  localStorage.getItem("originalUsers");
+
+let originalUsers =
+  savedOriginalUsers !== null
+    ? JSON.parse(savedOriginalUsers)
+    : [];
+
 function renderUsers() {
   usersContainer.innerHTML = "";
 
@@ -83,6 +91,12 @@ async function loadUsers() {
 
     const data = await response.json();
 
+    originalUsers = data.users;
+
+    localStorage.setItem(
+      "originalUsers",
+      JSON.stringify(originalUsers),
+    );
     users = data.users;
 
     saveUsers();
@@ -111,7 +125,11 @@ deleteAllButton.addEventListener(
 getAllButton.addEventListener(
   "click",
   () => {
-    if (users.length === 5) {
+    if (
+      originalUsers.length > 0 &&
+      users.length ===
+        originalUsers.length
+    ) {
       message.textContent =
         "Все пользователи уже отображены";
       return;
