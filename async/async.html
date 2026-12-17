@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>
+    Асинхронная загрузка пользователей
+  </title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #users-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 790px;
+  margin: 20px auto;
+}
+
+#users-container > div {
+  box-sizing: border-box;
+  width: 250px;
+}
+    
+
+    #users-container > div {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+    }
+
+    #message {
+      text-align: center;
+      margin: 15px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+
+  </head>
+  <body>
+    <h1>Список пользователей</h1>
+    <div id="message">
+      Данные загружаются
+    </div>
+
+    <div id="users-container"></div>
+
+    <div>
+      <button id="delete-all">
+        Удалить все карточки
+      </button>
+      <button id="get-all">
+        Получить всех пользователей
+      </button>
+    </div>
+    <script
+      type="module"
+      src="./async.js"
+    ></script>
+  </body>
+</html>
